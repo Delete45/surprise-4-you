@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, #ffe6e6, #ffcccc);
+      overflow-x: hidden;
+    }
+    .page {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+      justify-content: center;
+      align-items: center;
+    }
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+    .heading {
+      font-size: 40px;
+      color: #d6336c;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px #ff9999;
+    }
+    .heart {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      background: red;
+      transform: rotate(-45deg);
+      box-shadow: 0 0 40px red;
+      transition: transform 0.3s ease;
+    }
+    .heart:hover {
+      transform: rotate(-45deg) scale(1.1);
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -100px;
+      left: 0;
+    }
+    .heart::after {
+      left: 100px;
+      top: 0;
+    }
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      background: red;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 10px red;
+      transition: transform 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.1);
+    }
+    .next-page {
+      position: relative;
+      background: #fff0f5;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .top-right-box {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      border: 2px solid #ff99cc;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px pink;
+      text-align: center;
+    }
+    .top-right-box img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .stickers {
+      margin-top: 200px;
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+    }
+    .stickers img {
+      width: 100px;
+      height: 100px;
+      transition: transform 0.3s ease;
+    }
+    .stickers img:hover {
+      transform: scale(1.2);
+    }
+    .wish {
+      font-size: 28px;
+      color: #d6336c;
+      font-weight: bold;
+      margin-top: 30px;
+      max-width: 600px;
+      padding: 20px;
+      background: #ffe6f0;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #ff99cc;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1 -->
+  <div id="page1" class="page active">
+    <div class="heading">Happy Birthday!</div>
+    <div class="heart"></div>
+    <button onclick="goToPage2()">Next</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="page next-page">
+    <div class="top-right-box">
+      <img src="https://via.placeholder.com/150" alt="Birthday Person" />
+      <p><strong>Happy Birthday!</strong></p>
+    </div>
+    <div class="stickers">
+      <img src="https://cdn-icons-png.flaticon.com/512/744/744465.png" alt="Sticker 1">
+      <img src="https://cdn-icons-png.flaticon.com/512/3081/3081648.png" alt="Sticker 2">
+      <img src="https://cdn-icons-png.flaticon.com/512/869/869869.png" alt="Sticker 3">
+    </div>
+    <div class="wish">
+      Wishing you a day filled with love, laughter, and endless joy. Happy Birthday! May all your dreams come true and may this year be the best one yet.
+    </div>
+  </div>
+
+  <script>
+    function goToPage2() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    }
+  </script>
+</body>
+</html>
